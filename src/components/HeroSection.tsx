@@ -246,54 +246,43 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         <div className="relative z-10 max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8 pb-0 flex flex-col lg:grid lg:grid-cols-12 lg:gap-4 items-stretch">
           {/* Left Typographic Stack */}
           <div className="lg:col-span-6 w-full pb-10 sm:pb-20 lg:pb-28 self-center animate-fade-up">
-            {/* Calligraphic Script Greeting + Sweeping Orange Brush Arc */}
-            <div className="inline-block relative">
-              <p className="font-script font-bold text-3xl sm:text-[2.45rem] text-[#0F172A] leading-tight">
-                Welcome to my Portfolio
-              </p>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 180 22"
-                className="w-40 sm:w-48 h-4 -mt-1 ml-28 sm:ml-44"
-              >
-                <path
-                  d="M4 17 Q88 2 174 11"
-                  stroke="#F59E0B"
-                  strokeWidth="4.2"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-
-            {/* Bold High-Impact Name Display */}
-            <h1 className="mt-1 font-extrabold text-4xl sm:text-5xl lg:text-[3.75rem] tracking-tight leading-[1.04] text-[#0F172A]">
-              Dr. <span className="text-[#6D28D9]">Sunil</span> Khilari
+            {/* High-Impact Academic Display Headline */}
+            <h1 className="font-editorial font-bold text-4xl sm:text-5xl lg:text-[3.45rem] tracking-tight leading-[1.06] text-[#0F172A]">
+              <span className="block">Research. Innovation.</span>
+              <span className="inline-flex flex-wrap items-center gap-x-3 text-[#C26D1F]">
+                <span>Education.</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 180 22"
+                  className="w-36 sm:w-44 h-4 translate-y-1 shrink-0"
+                >
+                  <path
+                    d="M4 17 Q88 2 174 11"
+                    stroke="#F59E0B"
+                    strokeWidth="4.2"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
             </h1>
 
-            <p className="mt-2.5 text-sm sm:text-[17px] font-semibold text-[#1E293B] tracking-wide">
-              Educator <span className="mx-2 text-slate-400 font-normal">|</span> Researcher{' '}
-              <span className="mx-2 text-slate-400 font-normal">|</span> Technology Innovator
-            </p>
-
-            {/* Quote with Royal Purple Quotation Marks */}
-            <blockquote className="mt-4 flex items-start gap-2 max-w-[48ch]">
-              <span
-                aria-hidden="true"
-                className="font-editorial font-bold text-4xl leading-none text-[#6D28D9] -mt-1 select-none"
-              >
-                “
-              </span>
-              <p className="font-editorial italic text-base sm:text-[18.5px] font-medium text-[#0F172A] leading-snug">
-                Empowering Learners, Building a Smarter and Sustainable Future.
-                <span
-                  aria-hidden="true"
-                  className="font-editorial font-bold text-2xl leading-none text-[#6D28D9] ml-1 inline-block align-baseline select-none"
-                >
-                  ”
-                </span>
+            {/* Author Identity & Roles */}
+            <div className="mt-4">
+              <p className="text-3xl sm:text-4xl lg:text-[2.55rem] font-extrabold tracking-tight leading-tight text-[#0F172A]">
+                Dr. <span className="text-[#6D28D9]">Sunil</span> Khilari
               </p>
-            </blockquote>
+              <p className="mt-1.5 text-sm sm:text-[16px] font-semibold text-[#1E293B] tracking-wide">
+                Educator <span className="mx-1.5 text-slate-400 font-normal">|</span> Researcher{' '}
+                <span className="mx-1.5 text-slate-400 font-normal">|</span> Technology Innovator
+              </p>
+            </div>
+
+            {/* Concise Research & Education Vision */}
+            <p className="mt-3 max-w-[50ch] text-sm sm:text-[16px] font-medium text-[#334155] leading-relaxed">
+              Connecting Computer Science, Emerging Technologies and Real-World
+              Applications for a Smarter, Sustainable Future.
+            </p>
 
             {/* 2 Reference Action Pill Buttons */}
             <div className="mt-6 flex flex-wrap items-center gap-3.5">

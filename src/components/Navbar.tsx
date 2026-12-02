@@ -158,7 +158,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           </svg>
 
           {/* Stacked Authoritative Name & Subtitle */}
-          <span className="font-editorial font-bold text-[14px] sm:text-[16px] tracking-[0.06em] uppercase text-[#481525] leading-none mt-1 whitespace-nowrap">
+          <span className="font-editorial font-bold text-[15.5px] sm:text-[18px] tracking-[0.055em] uppercase text-[#481525] leading-none mt-1 whitespace-nowrap">
             {PROFILE.name}
           </span>
           <span className="hidden sm:block text-[9.5px] xl:text-[10px] font-medium tracking-[0.04em] text-[#641E32]/85 mt-0.5 whitespace-nowrap">
