@@ -159,10 +159,10 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           </svg>
 
           {/* Stacked Authoritative Name & Subtitle */}
-          <span className="font-editorial font-bold text-[15.5px] sm:text-[18px] tracking-[0.055em] uppercase text-[#481525] leading-none mt-1 whitespace-nowrap">
+          <span className="font-editorial font-bold text-[14px] sm:text-[17px] tracking-[0.05em] uppercase text-[#481525] leading-none mt-1 whitespace-nowrap">
             {PROFILE.name}
           </span>
-          <span className="hidden sm:block text-[9.5px] xl:text-[10px] font-medium tracking-[0.04em] text-[#641E32]/85 mt-0.5 whitespace-nowrap">
+          <span className="hidden sm:block text-[9px] xl:text-[10px] font-medium tracking-[0.04em] text-[#641E32]/85 mt-0.5 whitespace-nowrap">
             Educator <span className="text-[#B8794B]">|</span> Researcher{' '}
             <span className="text-[#B8794B]">|</span> Technology Innovator
           </span>
@@ -181,7 +181,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 href={`#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 text-[13px] font-semibold rounded-full whitespace-nowrap shrink-0 transition-all duration-200 ${
+                className={`relative inline-flex items-center gap-1.5 px-2 xl:px-3.5 py-1.5 text-[12px] xl:text-[13px] font-semibold rounded-full whitespace-nowrap shrink-0 transition-all duration-200 ${
                   isActive
                     ? 'bg-[#641E32] text-[#F8F5F0] shadow-[0_4px_14px_rgba(100,30,50,0.28)]'
                     : 'text-[#252525] hover:text-[#641E32] hover:bg-[#641E32]/8'
