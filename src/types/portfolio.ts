@@ -42,12 +42,26 @@ export interface ImpactMetric {
   accent: 'green' | 'gold';
 }
 
+export type IndexingSource = 'Scopus' | 'WoS' | 'UGC-CARE' | 'Peer Reviewed';
+
+export interface AcademicProfileItem {
+  id: string;
+  platform: string;
+  shortName: string;
+  identifierLabel: string;
+  identifierValue: string;
+  url: string;
+  category: 'Citation Index' | 'Author Registry' | 'Research Network';
+}
+
 export interface PublicationItem {
   id: number;
   title: string;
   venue: string;
   publisher?: string;
   pubType?: Exclude<PublicationType, 'All'>;
+  indexing?: IndexingSource;
+  monthYear?: string;
   doi?: string;
   issnOrIsbn: string;
   year: number;

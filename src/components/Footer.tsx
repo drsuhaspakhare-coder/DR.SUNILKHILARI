@@ -1,5 +1,5 @@
-import { ArrowUp, Mail, Phone } from 'lucide-react';
-import { PROFILE } from '../data/profile';
+import { ArrowUp, ExternalLink, Mail, Phone } from 'lucide-react';
+import { ACADEMIC_PROFILES, PROFILE } from '../data/profile';
 import type { NavSectionId } from '../types/portfolio';
 
 interface FooterProps {
@@ -44,6 +44,22 @@ export function Footer({ onNavigate }: FooterProps) {
               <span>{PROFILE.phoneDisplay}</span>
             </a>
           </div>
+        </div>
+
+        <div className="py-4 border-b border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+          <span className="font-semibold text-[#FBBF24]">Researcher Profiles:</span>
+          {ACADEMIC_PROFILES.map((item) => (
+            <a
+              key={item.id}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[#F8FAFC]/85 hover:text-[#FBBF24] transition-colors"
+            >
+              <span>{item.shortName}</span>
+              <ExternalLink className="w-3 h-3 opacity-75" aria-hidden="true" />
+            </a>
+          ))}
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#F8FAFC]/80">

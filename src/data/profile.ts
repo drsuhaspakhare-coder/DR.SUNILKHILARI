@@ -1,4 +1,5 @@
 import type {
+  AcademicProfileItem,
   AwardItem,
   DegreeBadgeItem,
   ExperienceItem,
@@ -33,9 +34,88 @@ export const PROFILE = {
   cvDownloadUrl: '/cv/Dr-Sunil-Khilari-CV-2026.pdf',
   achievementsPdfUrl: '/assets/aistudio/Achievements_ccc7c687.pdf',
   teachingPdfUrl: '/assets/aistudio/Contribution_in_Teaching_d65dadbe.pdf',
+  researchRegistryPdfUrl:
+    '/assets/aistudio/Research_Papers_Details_By_Dr.Sunil_Khilari_-2027_d2a9442d.pdf',
+  ugcCareProofPdfUrl:
+    '/assets/aistudio/Screenshot_of_UGC_Care_Proof_edfdc229.pdf',
   grantsReconciliationNote:
     'Itemized total across 11 verified consultancy and government-funded projects in the 2026 CV (₹68.54 lakh; earlier CV summary noted approx. ₹50 lakh prior to later grants).',
 } as const;
+
+export const ACADEMIC_PROFILES: AcademicProfileItem[] = [
+  {
+    id: 'google-scholar',
+    platform: 'Google Scholar',
+    shortName: 'Scholar',
+    identifierLabel: 'Author ID',
+    identifierValue: 'gpHmKfMAAAAJ',
+    url: 'https://scholar.google.com/citations?user=gpHmKfMAAAAJ&hl=en&oi=ao',
+    category: 'Citation Index',
+  },
+  {
+    id: 'scopus',
+    platform: 'Elsevier Scopus',
+    shortName: 'Scopus',
+    identifierLabel: 'Scopus Author ID',
+    identifierValue: '58486516400',
+    url: 'https://www.scopus.com/authid/detail.uri?authorId=58486516400',
+    category: 'Citation Index',
+  },
+  {
+    id: 'orcid',
+    platform: 'ORCID Registry',
+    shortName: 'ORCID',
+    identifierLabel: 'ORCID iD',
+    identifierValue: '0000-0001-9197-0608',
+    url: 'https://orcid.org/0000-0001-9197-0608',
+    category: 'Author Registry',
+  },
+  {
+    id: 'wos',
+    platform: 'Web of Science',
+    shortName: 'WoS',
+    identifierLabel: 'ResearcherID',
+    identifierValue: 'KGM-4175-2024',
+    url: 'https://www.webofscience.com/wos/author/record/KGM-4175-2024',
+    category: 'Citation Index',
+  },
+  {
+    id: 'vidwan',
+    platform: 'INFLIBNET Vidwan',
+    shortName: 'Vidwan',
+    identifierLabel: 'Vidwan ID',
+    identifierValue: '658883',
+    url: 'https://vidwan.inflibnet.ac.in/profile/658883',
+    category: 'Author Registry',
+  },
+  {
+    id: 'researchgate',
+    platform: 'ResearchGate',
+    shortName: 'ResearchGate',
+    identifierLabel: 'Profile Handle',
+    identifierValue: 'Sunil-Khilari-2',
+    url: 'https://www.researchgate.net/profile/Sunil-Khilari-2?ev=prf_overview',
+    category: 'Research Network',
+  },
+  {
+    id: 'ssrn',
+    platform: 'Elsevier SSRN',
+    shortName: 'SSRN',
+    identifierLabel: 'Author ID',
+    identifierValue: '3986537',
+    url: 'https://hq.ssrn.com/Participant.cfm?rectype=edit&partid=3986537&perinf=y',
+    category: 'Citation Index',
+  },
+  {
+    id: 'linkedin',
+    platform: 'LinkedIn',
+    shortName: 'LinkedIn',
+    identifierLabel: 'Profile ID',
+    identifierValue: 'dr-sunil-khilari-b2233928',
+    url: 'https://www.linkedin.com/in/dr-sunil-khilari-b2233928/',
+    category: 'Research Network',
+  },
+];
 
 export const HERO_KPI_METRICS: ImpactMetric[] = [
   {
@@ -48,10 +128,10 @@ export const HERO_KPI_METRICS: ImpactMetric[] = [
   },
   {
     id: 'papers',
-    value: '64',
-    numericTarget: 64,
+    value: '76',
+    numericTarget: 76,
     label: 'Research Papers',
-    detail: 'Scopus 10 · WoS 2 · UGC Care 35',
+    detail: 'Scopus 19 · WoS 2 · UGC-CARE & Peer Reviewed',
     accent: 'green',
   },
   {
@@ -274,7 +354,7 @@ export const PAPERS_BY_PERIOD = [
   { period: '2011–14', count: 12 },
   { period: '2015–18', count: 11 },
   { period: '2019–22', count: 20 },
-  { period: '2023–25', count: 16 },
+  { period: '2023–26', count: 33 },
 ] as const;
 
 export const SELECTED_PUBLICATIONS = [

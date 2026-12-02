@@ -4,13 +4,14 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  ExternalLink,
   Globe,
   Mail,
   MapPin,
   Phone,
   Send,
 } from 'lucide-react';
-import { PROFILE } from '../data/profile';
+import { ACADEMIC_PROFILES, PROFILE } from '../data/profile';
 import { SafeImage } from './SafeImage';
 
 interface FormValues {
@@ -334,6 +335,45 @@ export function ContactSection() {
                     {PROFILE.institutionShort}
                   </p>
                 </div>
+              </div>
+            </div>
+
+            {/* Verified Academic & Researcher Identifiers */}
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#E2E8F0]">
+                <div>
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#4C1D95]">
+                    Verified Researcher Profiles &amp; Author IDs
+                  </h3>
+                  <p className="text-xs text-[#475569]">
+                    Official indexing registries and professional networks for citation and credential verification.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {ACADEMIC_PROFILES.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3 hover:border-[#4C1D95]/50 hover:bg-[#EEF2FF]/50 transition-colors flex flex-col justify-between gap-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-[#0F172A] group-hover:text-[#4C1D95]">
+                        {item.platform}
+                      </span>
+                      <ExternalLink
+                        className="w-3.5 h-3.5 text-[#475569] group-hover:text-[#4C1D95] shrink-0"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <span className="font-mono text-[11px] text-[#475569] truncate">
+                      {item.identifierLabel}: {item.identifierValue}
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
 

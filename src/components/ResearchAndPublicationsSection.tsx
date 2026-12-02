@@ -10,6 +10,7 @@ import {
   Copyright,
   ExternalLink,
   Factory,
+  FileDown,
   FileText,
   GraduationCap,
   Landmark,
@@ -29,6 +30,7 @@ import {
   TRADEMARKS_LIST,
 } from '../data/patentsAndIp';
 import {
+  ACADEMIC_PROFILES,
   FEATURED_GRANTED_PATENTS,
   FUNDING_PARTNERS,
   GRANTS_CHART_DATA,
@@ -43,11 +45,13 @@ import {
   getSafeExternalUrl,
 } from '../data/publications';
 import type {
+  IndexingSource,
   PatentItem,
   PublicationItem,
   PublicationType,
   ResearchTopic,
 } from '../types/portfolio';
+import { assetUrl } from '../utils/assetUrl';
 import { SafeImage } from './SafeImage';
 import { Book3DCover, BooksLibrarySection } from './BooksLibrarySection';
 
@@ -177,6 +181,7 @@ export function ResearchAndPublicationsSection({
 }: ResearchAndPublicationsSectionProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPubType, setSelectedPubType] = useState<PublicationType>('All');
+  const [selectedIndexing, setSelectedIndexing] = useState<'All' | IndexingSource>('All');
   const [selectedYear, setSelectedYear] = useState<string>('All');
   const [patentCountryFilter, setPatentCountryFilter] = useState<string>('All');
   const [patentStatusFilter, setPatentStatusFilter] = useState<string>('All');
@@ -186,6 +191,7 @@ export function ResearchAndPublicationsSection({
     useState<PublicationItem | null>(null);
   const [selectedPatent, setSelectedPatent] = useState<PatentItem | null>(null);
   const [copiedCitation, setCopiedCitation] = useState(false);
+  const [copiedProfileId, setCopiedProfileId] = useState<string | null>(null);
 
   const modalCloseRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -208,6 +214,8 @@ export function ResearchAndPublicationsSection({
       const matchesTopic = selectedTopic === 'All' || pub.topic === selectedTopic;
       const matchesType =
         selectedPubType === 'All' || pub.pubType === selectedPubType;
+      const matchesIndexing =
+        selectedIndexing === 'All' || pub.indexing === selectedIndexing;
       const matchesYear =
         selectedYear === 'All' || String(pub.year) === selectedYear;
       const matchesQuery =
@@ -215,12 +223,19 @@ export function ResearchAndPublicationsSection({
         pub.title.toLowerCase().includes(normalizedQuery) ||
         pub.venue.toLowerCase().includes(normalizedQuery) ||
         (pub.publisher && pub.publisher.toLowerCase().includes(normalizedQuery)) ||
+        (pub.indexing && pub.indexing.toLowerCase().includes(normalizedQuery)) ||
         (pub.doi && pub.doi.toLowerCase().includes(normalizedQuery)) ||
         pub.issnOrIsbn.toLowerCase().includes(normalizedQuery) ||
         String(pub.year).includes(normalizedQuery);
-      return matchesTopic && matchesType && matchesYear && matchesQuery;
+      return (
+        matchesTopic &&
+        matchesType &&
+        matchesIndexing &&
+        matchesYear &&
+        matchesQuery
+      );
     });
-  }, [selectedTopic, selectedPubType, selectedYear, normalizedQuery]);
+  }, [selectedTopic, selectedPubType, selectedIndexing, selectedYear, normalizedQuery]);
 
   const filteredPatents = useMemo(() => {
     return PATENTS_LIST.filter((pat) => {
@@ -311,10 +326,21 @@ export function ResearchAndPublicationsSection({
   const handleResetFilters = () => {
     setSearchQuery('');
     setSelectedPubType('All');
+    setSelectedIndexing('All');
     setSelectedYear('All');
     setPatentCountryFilter('All');
     setPatentStatusFilter('All');
     onTopicChange('All');
+  };
+
+  const handleCopyProfileId = async (id: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedProfileId(id);
+      window.setTimeout(() => setCopiedProfileId(null), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
   };
 
   const jumpToDirectoryTab = (tab: PortfolioTab) => {
@@ -403,14 +429,14 @@ export function ResearchAndPublicationsSection({
       >
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-center text-[#4C1D95]">
-            64 research papers, with output rising since 2019
+            {PUBLICATIONS_LIST.length} research papers, with output rising since 2019
           </h2>
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Bar Chart Card */}
             <div className="lg:col-span-6 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-xs p-6 sm:p-7">
               <p className="text-center text-sm font-medium text-[#0F172A] mb-6">
-                Papers by period (from the publication archive)
+                Papers by period (from the {PUBLICATIONS_LIST.length}-paper research registry)
               </p>
 
               <div className="relative h-64 flex flex-col justify-end pt-6">
@@ -425,7 +451,7 @@ export function ResearchAndPublicationsSection({
 
                 <div className="relative z-10 grid grid-cols-4 gap-4 sm:gap-8 items-end h-48 px-3 sm:px-6 border-b-2 border-[#7E8A84]">
                   {PAPERS_BY_PERIOD.map((bar) => {
-                    const heightPct = Math.round((bar.count / 24) * 100);
+                    const heightPct = Math.round((bar.count / 36) * 100);
                     return (
                       <div
                         key={bar.period}
@@ -452,7 +478,7 @@ export function ResearchAndPublicationsSection({
               </div>
 
               <p className="mt-5 font-display italic text-xs text-[#475569]">
-                Breakdown of 59 itemized papers with listed years (64 total research publications reported in 2026 CV)
+                Complete 2011–2026 breakdown across all {PUBLICATIONS_LIST.length} verified papers, conference chapters, and forthcoming manuscripts
               </p>
             </div>
 
@@ -495,6 +521,93 @@ export function ResearchAndPublicationsSection({
                   );
                 })}
               </ul>
+            </div>
+          </div>
+
+          {/* Verified Researcher Identifiers & Documentary Indexing Proof Dossiers */}
+          <div className="mt-12 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-xs p-5 sm:p-7">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B45309]">
+                  Verified Academic &amp; Indexing Identifiers
+                </p>
+                <h3 className="mt-1 font-display font-bold text-xl sm:text-2xl text-[#4C1D95]">
+                  Researcher Profiles &amp; Documentary Proof Dossiers
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm text-[#475569]">
+                  Direct links to Dr. Sunil Khilari&apos;s verified citation registries alongside official PDF documentation.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={assetUrl(PROFILE.researchRegistryPdfUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#4C1D95] text-[#F8FAFC] text-xs font-semibold hover:bg-[#0F172A] transition-colors whitespace-nowrap min-h-[42px] shadow-xs"
+                >
+                  <FileDown className="w-4 h-4 text-[#FBBF24] shrink-0" aria-hidden="true" />
+                  <span>76-Paper Master Registry PDF</span>
+                </a>
+                <a
+                  href={assetUrl(PROFILE.ugcCareProofPdfUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#4C1D95]/30 bg-[#EEF2FF] text-[#4C1D95] text-xs font-semibold hover:bg-[#4C1D95] hover:text-[#F8FAFC] transition-colors whitespace-nowrap min-h-[42px]"
+                >
+                  <FileDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>UGC-CARE, Scopus &amp; WoS Proof PDF</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {ACADEMIC_PROFILES.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/80 p-4 flex flex-col justify-between gap-3 hover:border-[#4C1D95]/45 hover:bg-[#FFFFFF] transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B45309]">
+                        {item.category}
+                      </p>
+                      <h4 className="mt-0.5 text-sm font-bold text-[#0F172A]">
+                        {item.platform}
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyProfileId(item.id, item.identifierValue)}
+                      aria-label={`Copy ${item.platform} ${item.identifierLabel}`}
+                      title={`Copy ${item.identifierValue}`}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[11px] font-medium text-[#4C1D95] hover:bg-[#EEF2FF] shrink-0"
+                    >
+                      {copiedProfileId === item.id ? (
+                        <Check className="w-3 h-3" aria-hidden="true" />
+                      ) : (
+                        <Copy className="w-3 h-3" aria-hidden="true" />
+                      )}
+                      <span>{copiedProfileId === item.id ? 'Copied' : 'ID'}</span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E2E8F0]/80">
+                    <span className="font-mono text-xs text-[#475569] truncate">
+                      {item.identifierValue}
+                    </span>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#4C1D95] hover:text-[#F59E0B] whitespace-nowrap shrink-0"
+                    >
+                      <span>Open</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -671,6 +784,24 @@ export function ResearchAndPublicationsSection({
                       </button>
                     ))}
 
+                    <label htmlFor="pub-indexing-filter" className="sr-only">
+                      Filter by indexing
+                    </label>
+                    <select
+                      id="pub-indexing-filter"
+                      value={selectedIndexing}
+                      onChange={(e) =>
+                        setSelectedIndexing(e.target.value as 'All' | IndexingSource)
+                      }
+                      className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] text-xs font-medium text-[#0F172A] min-h-[36px]"
+                    >
+                      <option value="All">All Indexing</option>
+                      <option value="Scopus">Scopus</option>
+                      <option value="WoS">Web of Science</option>
+                      <option value="UGC-CARE">UGC-CARE</option>
+                      <option value="Peer Reviewed">Peer Reviewed</option>
+                    </select>
+
                     <label htmlFor="pub-year-filter" className="sr-only">
                       Filter by year
                     </label>
@@ -727,12 +858,22 @@ export function ResearchAndPublicationsSection({
                                 #{String(pub.id).padStart(2, '0')}
                               </span>
                               <span aria-hidden="true">·</span>
-                              <span className="font-mono tabular-nums">{pub.year}</span>
+                              <span className="font-mono tabular-nums">
+                                {pub.monthYear ?? pub.year}
+                              </span>
                               {pub.pubType && (
                                 <>
                                   <span aria-hidden="true">·</span>
                                   <span className="font-medium text-[#0F172A]">
                                     {pub.pubType}
+                                  </span>
+                                </>
+                              )}
+                              {pub.indexing && (
+                                <>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="font-semibold text-[#4C1D95]">
+                                    {pub.indexing}
                                   </span>
                                 </>
                               )}
@@ -1294,8 +1435,18 @@ export function ResearchAndPublicationsSection({
                     </span>
                   </>
                 )}
+                {selectedPublication.indexing && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-semibold text-[#4C1D95]">
+                      {selectedPublication.indexing}
+                    </span>
+                  </>
+                )}
                 <span aria-hidden="true">·</span>
-                <span className="font-mono">{selectedPublication.year}</span>
+                <span className="font-mono">
+                  {selectedPublication.monthYear ?? selectedPublication.year}
+                </span>
               </div>
               <button
                 ref={modalCloseRef}
@@ -1332,9 +1483,10 @@ export function ResearchAndPublicationsSection({
                   </div>
                 )}
                 <div>
-                  <dt className="text-[#475569]">Research Domain</dt>
+                  <dt className="text-[#475569]">Research Domain &amp; Indexing</dt>
                   <dd className="mt-0.5 font-semibold text-[#B45309]">
                     {selectedPublication.topic}
+                    {selectedPublication.indexing ? ` · ${selectedPublication.indexing}` : ''}
                   </dd>
                 </div>
                 <div>

@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  Award,
   BookOpen,
   Briefcase,
   CheckCircle2,
@@ -10,6 +9,7 @@ import {
   GraduationCap,
   Image as ImageIcon,
   Lightbulb,
+  Linkedin,
   Mail,
   Microscope,
   Phone,
@@ -19,7 +19,7 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
-import { PROFILE } from '../data/profile';
+import { ACADEMIC_PROFILES, PROFILE } from '../data/profile';
 import { useCountUpOnVisible } from '../hooks/useCountUpOnVisible';
 import type { NavSectionId } from '../types/portfolio';
 import { assetUrl } from '../utils/assetUrl';
@@ -38,7 +38,7 @@ interface HeroStatConfig {
 
 const HERO_STATS: HeroStatConfig[] = [
   { id: 'patents', target: 13, label: 'Patents Granted' },
-  { id: 'papers', target: 64, label: 'Research Papers' },
+  { id: 'papers', target: 76, label: 'Research Papers' },
   { id: 'books', target: 13, label: 'Books Published' },
   {
     id: 'grants',
@@ -48,6 +48,16 @@ const HERO_STATS: HeroStatConfig[] = [
     tooltip: '₹68.54 Lakh verified across 11 sponsored & consultancy projects',
   },
 ];
+
+const LINKEDIN_URL =
+  ACADEMIC_PROFILES.find((p) => p.id === 'linkedin')?.url ??
+  'https://www.linkedin.com/in/dr-sunil-khilari-b2233928/';
+const SCHOLAR_URL =
+  ACADEMIC_PROFILES.find((p) => p.id === 'google-scholar')?.url ??
+  'https://scholar.google.com/citations?user=gpHmKfMAAAAJ&hl=en&oi=ao';
+const ORCID_URL =
+  ACADEMIC_PROFILES.find((p) => p.id === 'orcid')?.url ??
+  'https://orcid.org/0000-0001-9197-0608';
 
 function AnimatedKpiItem({ stat }: { stat: HeroStatConfig }) {
   const { ref, count } = useCountUpOnVisible(stat.target, 1000);
@@ -96,80 +106,6 @@ function AnimatedKpiItem({ stat }: { stat: HeroStatConfig }) {
   );
 }
 
-function AnimatedCampusDrone() {
-  return (
-    <div
-      aria-hidden="true"
-      className="hidden md:block absolute top-[13%] lg:top-[15%] left-[44%] lg:left-[47%] z-10 pointer-events-none select-none animate-drone-flight"
-    >
-      <svg
-        viewBox="0 0 140 72"
-        className="w-24 lg:w-28 h-auto drop-shadow-[0_10px_14px_rgba(15,23,42,0.22)]"
-      >
-        <defs>
-          <linearGradient id="drone-body" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#CBD5E1" />
-          </linearGradient>
-          <linearGradient id="rotor-blur" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#6D28D9" stopOpacity="0.1" />
-            <stop offset="50%" stopColor="#1E293B" stopOpacity="0.82" />
-            <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.1" />
-          </linearGradient>
-        </defs>
-
-        {/* Rear/Left & Rear/Right Arms */}
-        <path
-          d="M44 33 L18 22 M96 33 L122 22 M46 37 L24 44 M94 37 L116 44"
-          stroke="#475569"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-
-        {/* Motor Pods */}
-        <rect x="14" y="18" width="8" height="8" rx="2" fill="#0F172A" />
-        <rect x="118" y="18" width="8" height="8" rx="2" fill="#0F172A" />
-        <rect x="20" y="40" width="8" height="7" rx="2" fill="#0F172A" />
-        <rect x="112" y="40" width="8" height="7" rx="2" fill="#0F172A" />
-
-        {/* 4 Spinning Rotor Blades */}
-        <g className="animate-rotor">
-          <ellipse cx="18" cy="17" rx="16" ry="2.8" fill="url(#rotor-blur)" />
-        </g>
-        <g className="animate-rotor">
-          <ellipse cx="122" cy="17" rx="16" ry="2.8" fill="url(#rotor-blur)" />
-        </g>
-        <g className="animate-rotor">
-          <ellipse cx="24" cy="39" rx="14" ry="2.4" fill="url(#rotor-blur)" />
-        </g>
-        <g className="animate-rotor">
-          <ellipse cx="116" cy="39" rx="14" ry="2.4" fill="url(#rotor-blur)" />
-        </g>
-
-        {/* Central Fuselage */}
-        <path
-          d="M43 32 C48 23, 92 23, 97 32 C98 39, 90 43, 70 43 C50 43, 42 39, 43 32 Z"
-          fill="url(#drone-body)"
-          stroke="#64748B"
-          strokeWidth="1.2"
-        />
-        <rect x="58" y="25" width="24" height="5" rx="2.5" fill="#4F46E5" fillOpacity="0.85" />
-
-        {/* Landing Skids & Camera Gimbal */}
-        <path
-          d="M52 43 L48 56 M88 43 L92 56 M44 56 L58 56 M82 56 L96 56"
-          stroke="#334155"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <circle cx="70" cy="49" r="6" fill="#0F172A" stroke="#94A3B8" strokeWidth="1.2" />
-        <circle cx="70" cy="49" r="2.6" fill="#38BDF8" />
-        <circle cx="51" cy="34" r="1.8" fill="#F59E0B" />
-        <circle cx="89" cy="34" r="1.8" fill="#22C55E" />
-      </svg>
-    </div>
-  );
-}
 
 export function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
@@ -199,8 +135,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#F8FAFC]/70 to-transparent" />
         </div>
 
-        {/* Smoothly Animated Quadcopter Drone Flying Over Campus Sky */}
-        <AnimatedCampusDrone />
 
         {/* Left Foliage Accent (Top-Left) */}
         <svg
@@ -708,25 +642,49 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               <span aria-hidden="true" className="hidden sm:inline-block h-4 w-px bg-slate-600" />
               <div className="flex items-center gap-2">
                 <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                  title="LinkedIn Profile"
+                  className="w-7 h-7 rounded-md bg-[#0A66C2] text-white flex items-center justify-center hover:scale-105 transition-transform"
+                >
+                  <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={SCHOLAR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Google Scholar Profile"
+                  title="Google Scholar Profile"
+                  className="w-7 h-7 rounded-md bg-[#2563EB] text-white flex items-center justify-center hover:scale-105 transition-transform"
+                >
+                  <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={ORCID_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="ORCID Registry 0000-0001-9197-0608"
+                  title="ORCID: 0000-0001-9197-0608"
+                  className="w-7 h-7 rounded-md bg-[#4D7C0F] text-white text-[10px] font-extrabold flex items-center justify-center hover:scale-105 transition-transform"
+                >
+                  iD
+                </a>
+                <a
                   href={PROFILE.domainHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Academic Website"
-                  className="w-7 h-7 rounded-md bg-[#0A66C2] text-white flex items-center justify-center hover:scale-105 transition-transform"
+                  title="Academic Website"
+                  className="w-7 h-7 rounded-md bg-[#1E293B] text-white flex items-center justify-center hover:scale-105 transition-transform"
                 >
                   <Globe className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('achievements')}
-                  aria-label="Awards & Recognitions"
-                  className="w-7 h-7 rounded-md bg-[#DC2626] text-white flex items-center justify-center hover:scale-105 transition-transform"
-                >
-                  <Award className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
                 <a
                   href={`tel:${PROFILE.phoneHref}`}
                   aria-label="Call Dr. Sunil Khilari"
+                  title={PROFILE.phoneDisplay}
                   className="w-7 h-7 rounded-full bg-white text-[#0F172A] flex items-center justify-center hover:scale-105 transition-transform"
                 >
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
@@ -734,6 +692,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 <a
                   href={`mailto:${PROFILE.email}`}
                   aria-label="Email Dr. Sunil Khilari"
+                  title={PROFILE.email}
                   className="w-7 h-7 rounded-md bg-[#334155] text-white flex items-center justify-center hover:scale-105 transition-transform"
                 >
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -742,6 +701,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   type="button"
                   onClick={() => onNavigate('contact')}
                   aria-label="Open Contact & Collaboration Form"
+                  title="Open Contact & Academic Profiles"
                   className="w-7 h-7 rounded-md bg-[#6D28D9] text-white flex items-center justify-center hover:scale-105 transition-transform"
                 >
                   <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
