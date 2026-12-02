@@ -28,6 +28,7 @@ import {
   TEACHING_STATS,
 } from '../data/profile';
 import { useCountUpOnVisible } from '../hooks/useCountUpOnVisible';
+import { assetUrl } from '../utils/assetUrl';
 import { SafeImage } from './SafeImage';
 
 const ROLE_ICONS = {
@@ -167,7 +168,7 @@ export function TeachingAndAchievementsSection() {
             </div>
 
             <a
-              href={PROFILE.achievementsPdfUrl}
+              href={assetUrl(PROFILE.achievementsPdfUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#C69A58]/55 bg-[#641E32] text-[#F8F5F0] text-xs sm:text-sm font-semibold hover:bg-[#350D1A] transition-colors whitespace-nowrap self-start sm:self-auto min-h-[42px] shadow-xs"
@@ -565,7 +566,7 @@ export function TeachingAndAchievementsSection() {
             </div>
 
             <a
-              href={PROFILE.teachingPdfUrl}
+              href={assetUrl(PROFILE.teachingPdfUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#B8794B]/45 bg-[#FFFFFF] text-[#481525] text-xs sm:text-sm font-semibold hover:bg-[#641E32] hover:text-[#F8F5F0] transition-colors whitespace-nowrap self-start sm:self-auto min-h-[42px] shadow-xs"

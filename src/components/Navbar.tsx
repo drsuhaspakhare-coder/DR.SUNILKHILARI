@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Download, Home, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import type { NavSectionId } from '../types/portfolio';
+import { assetUrl } from '../utils/assetUrl';
 
 interface NavLinkItem {
   id: NavSectionId;
@@ -198,7 +199,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         {/* Right: Dark Burgundy Download CV Button + Mobile Drawer Trigger */}
         <div className="flex items-center gap-2 shrink-0">
           <a
-            href={PROFILE.cvDownloadUrl}
+            href={assetUrl(PROFILE.cvDownloadUrl)}
             download="Dr-Sunil-Khilari-CV-2026.pdf"
             aria-label="Download CV PDF"
             className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#481525] text-[#F8F5F0] text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 border border-[#C69A58]/40 hover:bg-[#641E32] hover:-translate-y-0.5 transition-all duration-200 shadow-sm min-h-[40px]"

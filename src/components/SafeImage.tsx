@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 
 interface SafeImageProps {
   src: string;
@@ -45,7 +46,7 @@ export function SafeImage({
 
   return (
     <img
-      src={src}
+      src={assetUrl(src)}
       alt={alt}
       width={width}
       height={height}

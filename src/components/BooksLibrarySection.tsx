@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { BOOKS_LIST } from '../data/patentsAndIp';
 import type { BookItem } from '../types/portfolio';
+import { assetUrl } from '../utils/assetUrl';
 
 export type BookCategory =
   | 'All'
@@ -151,7 +152,7 @@ export function Book3DCover({
           {hasArtwork && book.coverImage && (
             <>
               <img
-                src={book.coverImage}
+                src={assetUrl(book.coverImage)}
                 alt={`${book.title} cover art`}
                 width={450}
                 height={600}

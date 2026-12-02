@@ -22,6 +22,7 @@ import {
 import { PROFILE } from '../data/profile';
 import { useCountUpOnVisible } from '../hooks/useCountUpOnVisible';
 import type { NavSectionId } from '../types/portfolio';
+import { assetUrl } from '../utils/assetUrl';
 
 interface HeroSectionProps {
   onNavigate: (sectionId: NavSectionId) => void;
@@ -184,7 +185,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           className="absolute inset-y-0 left-0 md:left-[18%] lg:left-[21%] right-0 pointer-events-none select-none overflow-hidden"
         >
           <img
-            src="/images/hero/campus-sky-clean.webp"
+            src={assetUrl('/images/hero/campus-sky-clean.webp')}
             alt=""
             width={1440}
             height={804}
@@ -226,7 +227,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           className="hidden sm:block absolute bottom-6 sm:bottom-7 left-0 lg:left-2 w-28 sm:w-32 lg:w-36 pointer-events-none select-none z-10"
         >
           <img
-            src="/images/hero/hero-book-stack.webp"
+            src={assetUrl('/images/hero/hero-book-stack.webp')}
             alt=""
             width={440}
             height={422}
@@ -312,7 +313,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           <div className="lg:col-span-6 w-full self-end flex flex-col sm:flex-row items-center sm:items-end justify-center lg:justify-end relative mt-2 lg:mt-0">
             <div className="relative z-10 shrink-0 w-[275px] sm:w-[320px] lg:w-[360px] xl:w-[395px] -mb-2 lg:mb-2 leading-none">
               <img
-                src="/images/portraits/portrait-hero-cutout.webp"
+                src={assetUrl('/images/portraits/portrait-hero-cutout.webp')}
                 alt="Dr. Sunil Khilari — Educator, Researcher, and Technology Innovator"
                 width={600}
                 height={600}
@@ -584,7 +585,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               {/* Glowing Neural Bulb */}
               <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-sky-300/60 shadow-[0_0_28px_rgba(56,189,248,0.55)] bg-[#091534] mb-1">
                 <img
-                  src="/images/hero/research-ai-iot.webp"
+                  src={assetUrl('/images/hero/research-ai-iot.webp')}
                   alt=""
                   width={360}
                   height={360}
